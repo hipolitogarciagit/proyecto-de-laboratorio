@@ -125,6 +125,27 @@ body {
     gap: 2.5rem; 
 }
 
+.filtros {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+}
+
+#busqueda-productos {
+    width: min(30rem, 90%);
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.mensaje-sin-resultados {
+    width: 100%;
+    padding: 1.25rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+
 /* Estilo compartido por todos los botones. */
 button {
     display: inline-block; 
@@ -175,6 +196,28 @@ button {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+}
+
+#formulario-compra {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 32rem;
+    margin-top: 1.25rem;
+}
+
+#formulario-compra div {
+    display: grid;
+    gap: 0.35rem;
+}
+
+#formulario-compra input {
+    padding: 0.65rem;
+}
+
+.error-campo {
+    min-height: 1.2rem;
+    color: #b00020;
+    font-size: 0.9rem;
 }
 
 /* Informa cuando se agrega un producto al carrito. */

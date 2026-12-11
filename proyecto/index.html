@@ -14,10 +14,10 @@
         <div class="header-inner">
             <h1>Tienda de perfumes</h1>
             <nav class="main-nav" aria-label="Navegacion principal">
-                <button id="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false">Modo oscuro</button>
+                <button id="boton-tema" type="button" aria-label="Cambiar tema" aria-pressed="false">Modo oscuro</button>
                 <a href="#productos">Productos</a>
                 <a href="#contacto">Contacto</a>
-                <a href="#carrito">Carrito (<span id="cart-count">0</span>)</a>
+                <a href="#carrito">Carrito (<span id="contador-carrito">0</span>)</a>
             </nav>
         </div>
     </header>
@@ -33,7 +33,15 @@
 
         <!--filtros de productos-->
     <section class="filtros" id="filtros">
-        <p>Filtro de productos</p>
+        
+                <label for="busqueda-productos">Buscar productos</label>
+                <input
+                    id="busqueda-productos"
+                    type="search"
+                    name="busqueda"
+                    placeholder="Escribe el nombre del perfume"
+                    autocomplete="off"
+                >
             <div class="filtros__categorias" aria-label="Filtrar productos por categoria">
                 <button type="button" class="filtros__btn activo" data-categoria="todos" aria-pressed="true">Todos</button>
                 <button type="button" class="filtros__btn" data-categoria="arabes" aria-pressed="false">Arabes</button>
@@ -48,19 +56,42 @@
             <div class="section-header">
                 <h2>Nuestros productos</h2>
             </div>
-            <div id="products-container" class="products-grid"></div>
+            <div id="contenedor-productos" class="products-grid"></div>
         </section>
 
 
         <!--Carrito-->
         <section id="carrito" class="cart-section">
             <h2>Carrito</h2>
-            <ul id="cart-list" class="cart-list"></ul>
-            <p id="cart-total" class="cart-total">Total: $0</p>
+            <ul id="lista-carrito" class="cart-list"></ul>
+            <p id="total-carrito" class="cart-total">Total: $0</p>
             <div class="cart-actions">
-                <button type="button" data-action="clear-cart">Vaciar carrito</button>
-                <button type="button" data-action="checkout">Finalizar compra</button>
+                <button type="button" data-accion="vaciar">Vaciar carrito</button>
+                <button type="button" data-accion="finalizar">Finalizar compra</button>
             </div>
+            <form id="formulario-compra" novalidate>
+                <div>
+                    <label for="nombre-comprador">Nombre</label>
+                    <input id="nombre-comprador" name="nombre" type="text" autocomplete="name">
+                    <span class="error-campo" data-error="nombre"></span>
+                </div>
+                <div>
+                    <label for="email-comprador">Email</label>
+                    <input id="email-comprador" name="email" type="email" autocomplete="email">
+                    <span class="error-campo" data-error="email"></span>
+                </div>
+                <div>
+                    <label for="telefono-comprador">Telefono</label>
+                    <input id="telefono-comprador" name="telefono" type="tel" autocomplete="tel">
+                    <span class="error-campo" data-error="telefono"></span>
+                </div>
+                <div>
+                    <label for="direccion-comprador">Direccion</label>
+                    <input id="direccion-comprador" name="direccion" type="text" autocomplete="street-address">
+                    <span class="error-campo" data-error="direccion"></span>
+                </div>
+                <button type="submit">Confirmar compra</button>
+            </form>
         </section>
 
         <!--Contactos-->
@@ -79,8 +110,8 @@
         <p>&copy; 2026 Tienda de perfumes. Todos los derechos reservados.</p>
     </footer>
 
-    <div id="notification" class="notification" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="notificacion" class="notification" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <script type="module" src="main.js"></script>
+    <script type="module" src="modulos/main.js"></script>
 </body>
 </html>
