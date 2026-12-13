@@ -13,7 +13,6 @@ inicializarEventos({
     cambiarCantidad: carrito.cambiarCantidad,
     eliminarDelCarrito: carrito.eliminarDelCarrito,
     vaciarCarrito: carrito.vaciarCarrito,
-    finalizarCompra: carrito.finalizarCompra,
     renderizarProductos
 });
 

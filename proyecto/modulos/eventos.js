@@ -89,9 +89,7 @@ export function inicializarEventos({
 
         if (boton.dataset.accion === "vaciar") {
             vaciarCarrito();
-        } else if (boton.dataset.accion === "finalizar") {
-            finalizarCompra();
-        }
+        } 
     });
 
     let categoriaActiva = "todos";
