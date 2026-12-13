@@ -7,7 +7,6 @@ export function inicializarEventos({
     cambiarCantidad,
     eliminarDelCarrito,
     vaciarCarrito,
-    finalizarCompra,
     renderizarProductos
     
 }) {

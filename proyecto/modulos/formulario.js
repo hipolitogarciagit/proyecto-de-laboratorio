@@ -5,8 +5,16 @@ export function inicializarFormulario({ finalizarCompra }) {
         return;
     }
 
+    const botonConfirmar = formulario.querySelector("#boton-confirmar-compra");
+    const spinner = formulario.querySelector("#spinner-compra");
+    let compraEnProceso = false;
+
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
+
+        if (compraEnProceso) {
+            return;
+        }
 
         const nombre = formulario.elements.nombre.value.trim();
         const email = formulario.elements.email.value.trim();
@@ -29,8 +37,25 @@ export function inicializarFormulario({ finalizarCompra }) {
             return;
         }
 
-        if (finalizarCompra()) {
-            formulario.reset();
-        }
+        compraEnProceso = true;
+        botonConfirmar.disabled = true;
+        botonConfirmar.textContent = "Procesando...";
+        spinner.hidden = false;
+
+        setTimeout(() => {
+            const compraExitosa = finalizarCompra();
+
+            spinner.hidden = true;
+            botonConfirmar.disabled = false;
+            botonConfirmar.textContent = "Confirmar compra";
+            compraEnProceso = false;
+
+            if (compraExitosa) {
+                formulario.reset();
+                formulario.querySelectorAll(".error-campo").forEach((mensajeError) => {
+                    mensajeError.textContent = "";
+                });
+            }
+        }, 1200);
     });
 }

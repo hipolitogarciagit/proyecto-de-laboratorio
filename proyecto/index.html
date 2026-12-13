@@ -67,7 +67,7 @@
             <p id="total-carrito" class="cart-total">Total: $0</p>
             <div class="cart-actions">
                 <button type="button" data-accion="vaciar">Vaciar carrito</button>
-                
+
             </div>
             <form id="formulario-compra" novalidate>
                 <div>
@@ -90,7 +90,9 @@
                     <input id="direccion-comprador" name="direccion" type="text" autocomplete="street-address">
                     <span class="error-campo" data-error="direccion"></span>
                 </div>
-                <button type="submit">Confirmar compra</button>
+                <button type="submit" id="boton-confirmar-compra">Confirmar compra</button>
+
+                <span id="spinner-compra" class="spinner" hidden>Procesando compra...</span>
             </form>
         </section>
 
