@@ -14,7 +14,6 @@ export function mostrarNotificacion(mensaje) {
     if (!notificacion) {
         return;
     }
-
     notificacion.textContent = mensaje;
     notificacion.classList.add("is-visible");
 
@@ -40,4 +39,28 @@ export function guardarEnAlmacenamiento(clave, valor) {
     } catch (error) {
         console.error("No se pudo guardar el dato:", error);
     }
+}
+
+export const claveFavoritos = "tienda-perfumes-favoritos";
+
+const idsGuardados = cargarDesdeAlmacenamiento(claveFavoritos);
+
+export let idsFavoritos = Array.isArray(idsGuardados)
+    ? idsGuardados.filter((id) => Number.isInteger(id))
+    : [];
+
+export function esFavorito(idProducto) {
+    return idsFavoritos.includes(idProducto);
+}
+
+export function alternarFavorito(idProducto) {
+    if (esFavorito(idProducto)) {
+        idsFavoritos = idsFavoritos.filter((id) => id !== idProducto);
+        guardarEnAlmacenamiento(claveFavoritos, idsFavoritos);
+        return false;
+    }
+
+    idsFavoritos = [...idsFavoritos, idProducto];
+    guardarEnAlmacenamiento(claveFavoritos, idsFavoritos);
+    return true;
 }

@@ -1,6 +1,9 @@
 
 import { productos } from "./datos.js";
-import { mostrarNotificacion } from "./helpers.js";
+import {
+    alternarFavorito,
+    mostrarNotificacion
+} from "./helpers.js";
 
 export function inicializarEventos({
     agregarAlCarrito,
@@ -47,7 +50,7 @@ export function inicializarEventos({
     });
     // Un solo listener gestiona los botones de todas las tarjetas del catalogo.
     contenedorEventosProductos.addEventListener("click", (evento) => {
-        const boton = evento.target.closest("button[data-accion='agregar']");
+        const boton = evento.target.closest("button[data-accion]");
         if (!boton || !contenedorEventosProductos.contains(boton)) {
             return;
         }
@@ -55,11 +58,27 @@ export function inicializarEventos({
         const idProducto = Number(boton.dataset.idProducto);
         const producto = productos.find((actual) => actual.id === idProducto);
 
-        agregarAlCarrito(idProducto);
+        if (boton.dataset.accion === "favorito") {
+            const agregado = alternarFavorito(idProducto);
+            boton.classList.toggle("activo", agregado);
+            boton.textContent = `${agregado ? "★" : "☆"} Favorito`;
+            boton.setAttribute("aria-pressed", String(agregado));
+            boton.setAttribute(
+                "aria-label",
+                `${agregado ? "Quitar" : "Agregar"} ${producto.nombre} ${agregado ? "de" : "a"} favoritos`
+            );
+            mostrarNotificacion(
+                agregado
+                    ? `${producto.nombre} fue agregado a favoritos.`
+                    : `${producto.nombre} fue quitado de favoritos.`
+            );
+        } else if (boton.dataset.accion === "agregar") {
+            agregarAlCarrito(idProducto);
 
-        mostrarNotificacion(
-            `${producto.nombre} se agregó al carrito.`
-        );
+            mostrarNotificacion(
+                `${producto.nombre} se agregó al carrito.`
+            );
+        }
     });
 
     // Un solo listener gestiona los botones de cantidad y eliminacion del carrito.

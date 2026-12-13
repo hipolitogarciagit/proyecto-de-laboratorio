@@ -117,6 +117,38 @@ body {
     font-weight: bold;
 }
 
+.boton-favorito {
+    min-width: 7.5rem;
+    border-width: 2px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-favorito.activo {
+    background: var(--accent-color);
+    color: var(--surface-bg);
+    box-shadow: 0 0 0 3px rgb(240 201 139 / 25%);
+}
+
+.boton-favorito:hover,
+.boton-favorito:focus-visible {
+    transform: translateY(-2px);
+}
+
+.boton-favorito:focus-visible,
+#boton-confirmar-compra:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+#formulario-compra[aria-busy="true"] {
+    cursor: progress;
+}
+
+#boton-confirmar-compra:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 /* Distribuye las tarjetas y las acomoda en filas cuando hace falta. */
 .products-grid {
     display: flex; 

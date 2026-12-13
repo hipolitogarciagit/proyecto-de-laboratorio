@@ -40,6 +40,7 @@ export function inicializarFormulario({ finalizarCompra }) {
         compraEnProceso = true;
         botonConfirmar.disabled = true;
         botonConfirmar.textContent = "Procesando...";
+        formulario.setAttribute("aria-busy", "true");
         spinner.hidden = false;
 
         setTimeout(() => {
@@ -48,6 +49,7 @@ export function inicializarFormulario({ finalizarCompra }) {
             spinner.hidden = true;
             botonConfirmar.disabled = false;
             botonConfirmar.textContent = "Confirmar compra";
+            formulario.removeAttribute("aria-busy");
             compraEnProceso = false;
 
             if (compraExitosa) {
