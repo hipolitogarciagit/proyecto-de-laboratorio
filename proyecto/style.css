@@ -9,7 +9,7 @@
 }
 
 /* Reemplaza los colores anteriores cuando el body tiene el tema oscuro. */
-body[data-theme="dark"] {
+body[data-tema="oscuro"] {
     --page-bg: #211d1b;
     --surface-bg: #332c28;
     --text-color: #f5e9dc;
@@ -27,18 +27,18 @@ body {
 }
 
 /* Aplica el color de superficie al encabezado y al pie. */
-.site-header,
-.site-footer {
+.encabezado-sitio,
+.pie-sitio {
     background: var(--surface-bg);
 }
 
 /* Separa el encabezado del contenido principal con un borde. */
-.site-header {
+.encabezado-sitio {
     border-bottom: 2px solid var(--border-color);
 }
 
 /* Alinea el titulo y la navegacion dentro del encabezado. */
-.header-inner {
+.encabezado-interno {
     max-width: 1100px; 
     margin: 0 auto; 
     padding: 1rem; 
@@ -49,7 +49,7 @@ body {
 }
 
 /* Ordena los enlaces y el boton de navegacion. */
-.main-nav {
+.navegacion-principal {
     display: flex; 
     align-items: center; 
     flex-wrap: wrap; 
@@ -57,33 +57,33 @@ body {
 }
 
 /* Da estilo a los enlaces de navegacion. */
-.main-nav a {
+.navegacion-principal a {
     color: var(--accent-color);
     font-weight: bold;
 }
 
 /* Centra y limita el ancho del contenido principal. */
-.page-main {
+.pagina-principal {
     max-width: 1100px;
     margin: 0 auto;
     padding: 1rem;
 }
 
 /* Centra el texto de bienvenida y el titulo de productos. */
-.hero-text,
-.section-header {
+.texto-inicio,
+.encabezado-seccion {
     text-align: center;
 }
 
 /* Separa verticalmente las secciones principales. */
-.products-section,
-.cart-section,
-.contact-section {
+.seccion-productos,
+.seccion-carrito,
+.seccion-contacto {
     margin: 2rem 0;
 }
 
 /* Da forma y estilo a cada tarjeta de producto. */
-.product-card {
+.tarjeta-producto {
     width: 320px;
     padding: 1rem; 
     border: 2px solid var(--border-color); 
@@ -94,7 +94,7 @@ body {
 }
 
 /* Ajusta las imagenes para que se vean completas dentro de cada tarjeta. */
-.product-card img {
+.tarjeta-producto img {
     display: block;
     width: 180px;
     max-width: 100%;
@@ -107,12 +107,12 @@ body {
 }
 
 /* Deja una separacion corta bajo el nombre del producto. */
-.product-card h3 {
+.tarjeta-producto h3 {
     margin-bottom: 0.5rem;
 }
 
 /* Destaca el precio de cada producto. */
-.product-price {
+.precio-producto {
     color: var(--accent-color);
     font-weight: bold;
 }
@@ -150,7 +150,7 @@ body {
 }
 
 /* Distribuye las tarjetas y las acomoda en filas cuando hace falta. */
-.products-grid {
+.grilla-productos {
     display: flex; 
     flex-wrap: wrap; 
     justify-content: center; 
@@ -190,13 +190,13 @@ button {
 }
 
 /* Quita los estilos de lista para controlar el aspecto del carrito. */
-.cart-list {
+.lista-carrito {
     padding: 0;
     list-style: none;
 }
 
 /* Muestra cada producto del carrito como una fila con marco. */
-.cart-item {
+.articulo-carrito {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -209,8 +209,8 @@ button {
 }
 
 /* Alinea la informacion y los controles de cada producto del carrito. */
-.cart-item-info,
-.cart-item-controls {
+.informacion-articulo-carrito,
+.controles-articulo-carrito {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -218,13 +218,13 @@ button {
 }
 
 /* Hace que el total del carrito sea mas visible. */
-.cart-total {
+.total-carrito {
     font-size: 1.2rem;
     font-weight: bold;
 }
 
 /* Ordena los botones para vaciar y finalizar la compra. */
-.cart-actions {
+.acciones-carrito {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -253,7 +253,7 @@ button {
 }
 
 /* Informa cuando se agrega un producto al carrito. */
-.notification {
+.notificacion {
     position: fixed;
     right: 1rem;
     bottom: 1rem;
@@ -270,14 +270,14 @@ button {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
-.notification.is-visible {
+.notificacion.visible {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
 /* Agrega espacio al pie y centra su texto. */
-.site-footer {
+.pie-sitio {
     padding: 1rem;
     text-align: center;
 }
@@ -285,19 +285,19 @@ button {
 /* Ajustes para pantallas angostas, como celulares. */
 @media (max-width: 600px) {
     /* Apila el encabezado y las filas del carrito verticalmente. */
-    .header-inner,
-    .cart-item {
+    .encabezado-interno,
+    .articulo-carrito {
         flex-direction: column;
         align-items: flex-start;
     }
 
     /* Reduce el espacio entre elementos de navegacion. */
-    .main-nav {
+    .navegacion-principal {
         gap: 0.75rem;
     }
 
     /* Evita que la tarjeta se salga del ancho disponible en el celular. */
-    .product-card {
+    .tarjeta-producto {
         width: min(100%, 320px);
     }
 }

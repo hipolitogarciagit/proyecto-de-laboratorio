@@ -23,9 +23,9 @@ export function inicializarFormulario({ finalizarCompra }) {
 
         const errores = {
             nombre: nombre.length >= 3 ? "" : "Ingresa tu nombre completo.",
-            email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Ingresa un email válido.",
-            telefono: /^\d{7,15}$/.test(telefono) ? "" : "Ingresa un teléfono de 7 a 15 dígitos.",
-            direccion: direccion.length >= 5 ? "" : "Ingresa una dirección válida."
+            email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Ingresa un email valido.",
+            telefono: /^\d{7,15}$/.test(telefono) ? "" : "Ingresa un telefono de 7 a 15 digitos.",
+            direccion: direccion.length >= 5 ? "" : "Ingresa una direccion valida."
         };
 
         Object.entries(errores).forEach(([campo, mensaje]) => {

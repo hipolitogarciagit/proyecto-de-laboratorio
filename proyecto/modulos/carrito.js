@@ -53,13 +53,13 @@ export function inicializarCarrito() {
         listaCarrito.innerHTML = carrito.map((articulo) => {
             const producto = productos.find((actual) => actual.id === articulo.id);
             return `
-                <li class="cart-item">
-                    <div class="cart-item-info">
+                <li class="articulo-carrito">
+                    <div class="informacion-articulo-carrito">
                         <strong>${producto.nombre}</strong>
                         <span>${formatoPrecio.format(producto.precio)} c/u</span>
                         <span>Subtotal: ${formatoPrecio.format(producto.precio * articulo.cantidad)}</span>
                     </div>
-                    <div class="cart-item-controls" aria-label="Cantidad de ${producto.nombre}">
+                    <div class="controles-articulo-carrito" aria-label="Cantidad de ${producto.nombre}">
                         <button type="button" data-accion="disminuir" data-id-producto="${producto.id}" aria-label="Disminuir ${producto.nombre}">−</button>
                         <span>${articulo.cantidad}</span>
                         <button type="button" data-accion="aumentar" data-id-producto="${producto.id}" aria-label="Aumentar ${producto.nombre}">+</button>

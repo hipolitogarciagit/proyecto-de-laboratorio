@@ -18,20 +18,20 @@ export function inicializarEventos({
     const contenedorFiltros = document.querySelector(".filtros__categorias");
     const entradaBusqueda = document.querySelector("#busqueda-productos");
     const contenedorEventosCarrito = document.querySelector("#lista-carrito");
-    const contenedorAccionesCarrito = document.querySelector(".cart-actions");
+    const contenedorAccionesCarrito = document.querySelector(".acciones-carrito");
     const botonTema = document.querySelector("#boton-tema");
     const claveTemaAlmacenamiento = "tienda-perfumes-tema";
 
     // Aplica el tema y actualiza el texto y estado accesible del boton.
     function aplicarTema(esOscuro) {
-        document.body.dataset.theme = esOscuro ? "dark" : "light";
+        document.body.dataset.tema = esOscuro ? "oscuro" : "claro";
         botonTema.textContent = esOscuro ? "Modo claro" : "Modo oscuro";
         botonTema.setAttribute("aria-pressed", String(esOscuro));
     }
 
     // Recupera el tema elegido anteriormente.
     try {
-        aplicarTema(localStorage.getItem(claveTemaAlmacenamiento) === "dark");
+        aplicarTema(localStorage.getItem(claveTemaAlmacenamiento) === "oscuro");
     } catch (error) {
         console.error("No se pudo cargar el tema guardado:", error);
         aplicarTema(false);
@@ -39,11 +39,11 @@ export function inicializarEventos({
 
     // Cambia entre tema claro y oscuro y guarda la preferencia.
     botonTema.addEventListener("click", () => {
-        const esOscuro = document.body.dataset.theme !== "dark";
+        const esOscuro = document.body.dataset.tema !== "oscuro";
         aplicarTema(esOscuro);
 
         try {
-            localStorage.setItem(claveTemaAlmacenamiento, esOscuro ? "dark" : "light");
+            localStorage.setItem(claveTemaAlmacenamiento, esOscuro ? "oscuro" : "claro");
         } catch (error) {
             console.error("No se pudo guardar el tema:", error);
         }

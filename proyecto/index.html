@@ -10,10 +10,10 @@
 
     <!--NAV BAR-->
 
-    <header class="site-header">
-        <div class="header-inner">
+    <header class="encabezado-sitio">
+        <div class="encabezado-interno">
             <h1>Tienda de perfumes</h1>
-            <nav class="main-nav" aria-label="Navegacion principal">
+            <nav class="navegacion-principal" aria-label="Navegacion principal">
                 <button id="boton-tema" type="button" aria-label="Cambiar tema" aria-pressed="false">Modo oscuro</button>
                 <a href="#productos">Productos</a>
                 <a href="#contacto">Contacto</a>
@@ -22,9 +22,9 @@
         </div>
     </header>
 
-    <main class="page-main">
-        <section id="hero" class="hero-section">
-            <div class="hero-text">
+    <main class="pagina-principal">
+        <section id="inicio" class="seccion-inicio">
+            <div class="texto-inicio">
                 <h2>Las mejores fragancias</h2>
                 <p>Descubre una amplia variedad de fragancias y marcas de excelente calidad.</p>
             </div>
@@ -52,20 +52,20 @@
 
 
         <!--Productos-->
-        <section id="productos" class="products-section">
-            <div class="section-header">
+        <section id="productos" class="seccion-productos">
+            <div class="encabezado-seccion">
                 <h2>Nuestros productos</h2>
             </div>
-            <div id="contenedor-productos" class="products-grid"></div>
+            <div id="contenedor-productos" class="grilla-productos"></div>
         </section>
 
 
         <!--Carrito-->
-        <section id="carrito" class="cart-section">
+        <section id="carrito" class="seccion-carrito">
             <h2>Carrito</h2>
-            <ul id="lista-carrito" class="cart-list"></ul>
-            <p id="total-carrito" class="cart-total">Total: $0</p>
-            <div class="cart-actions">
+            <ul id="lista-carrito" class="lista-carrito"></ul>
+            <p id="total-carrito" class="total-carrito">Total: $0</p>
+            <div class="acciones-carrito">
                 <button type="button" data-accion="vaciar">Vaciar carrito</button>
 
             </div>
@@ -99,22 +99,22 @@
         </section>
 
         <!--Contactos-->
-        <section id="contacto" class="contact-section">
+        <section id="contacto" class="seccion-contacto">
             <h2>Contacto</h2>
-            <p>Escríbenos para pedidos por mayor o consultas.</p>
-            <ul class="contact-list">
+            <p>Escribenos para pedidos por mayor o consultas.</p>
+            <ul class="lista-contacto">
                 <li>Teléfono: 3865204344</li>
                 <li>Email: venta.perfumes@gmail.com</li>
-                <li>Dirección: Argentina - Tucumán</li>
+                <li>Direccion: Argentina - Tucumán</li>
             </ul>
         </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="pie-sitio">
         <p>&copy; 2026 Tienda de perfumes. Todos los derechos reservados.</p>
     </footer>
 
-    <div id="notificacion" class="notification" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="notificacion" class="notificacion" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script type="module" src="modulos/main.js"></script>
 </body>

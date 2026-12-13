@@ -15,11 +15,11 @@ export function mostrarNotificacion(mensaje) {
         return;
     }
     notificacion.textContent = mensaje;
-    notificacion.classList.add("is-visible");
+    notificacion.classList.add("visible");
 
     clearTimeout(tiempoNotificacion);
     tiempoNotificacion = setTimeout(() => {
-        notificacion.classList.remove("is-visible");
+        notificacion.classList.remove("visible");
     }, 2500);
 }
 

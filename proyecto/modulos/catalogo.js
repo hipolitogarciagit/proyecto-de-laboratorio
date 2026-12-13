@@ -22,10 +22,10 @@ export function renderizarProductos(listaProductos) {
         return;
     }
     contenedorProductos.innerHTML = listaProductos.map((producto) => `
-        <article class="product-card">
+        <article class="tarjeta-producto">
             <img src="${producto.imagen}" alt="${producto.nombre}">
             <h3>${producto.nombre}</h3>
-            <p class="product-price">${formatoPrecioProductos.format(producto.precio)}</p>
+            <p class="precio-producto">${formatoPrecioProductos.format(producto.precio)}</p>
             <button
                 type="button"
                 class="boton-favorito ${esFavorito(producto.id) ? "activo" : ""}"
