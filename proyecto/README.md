@@ -22,7 +22,6 @@ catalogo de perfumes, administar un carrito y realizar una compra simulada
 - HTML5
 - CSS3
 - JavaScript
-- localStorage
 
 # Archivos principales
 
